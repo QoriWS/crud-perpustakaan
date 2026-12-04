@@ -41,10 +41,10 @@ $flash = getFlash();
         <div class="container">
             <div class="navbar-brand d-flex align-items-center gap-2">
                 <img
-                    src="{{ url_for('static', filename='img/icon/buku-icon.svg') }}"
+                    src="<?= BASE_URL ?>/assets/logo-icon/buku-icon.svg"
                     alt="Ikon Perpustakaan"
                     width="45"
-                    height="45" />
+                    height="45">
 
                 <a href="{{ url_for('dashboard.index') }}"
                     class="text-decoration-none fw-bold text-white">
