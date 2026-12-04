@@ -1,0 +1,34 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+
+<main class="container app-main">
+    <%- include("../partials/flash") %>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Edit Buku</h2>
+            <p class="text-muted mb-0">
+                Perbarui informasi buku.
+            </p>
+        </div>
+    </div>
+
+    <% if (errors.length > 0) { %>
+        <div class="alert alert-danger">
+            <ul class="mb-0">
+                <% errors.forEach((error) => { %>
+                    <li><%= error %></li>
+                <% }) %>
+            </ul>
+        </div>
+    <% } %>
+
+    <div class="card">
+        <div class="card-body">
+            <%- include("_form") %>
+        </div>
+    </div>
+
+</main>
+
+<%- include("../partials/footer") %>

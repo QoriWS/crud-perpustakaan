@@ -1,0 +1,214 @@
+
+{% extends "base.html" %}
+
+{% block title %}Data Peminjaman{% endblock %}
+
+{% block content %}
+
+<!-- Judul Halaman -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Data Peminjaman</h2>
+        <p class="text-muted mb-0">
+            Kelola transaksi peminjaman dan pengembalian buku.
+        </p>
+    </div>
+
+    <a
+        href="{{ url_for('peminjaman.tambah') }}"
+        class="btn btn-primary"
+    >
+        + Tambah Peminjaman
+    </a>
+</div>
+
+<!-- Filter Status -->
+<div class="card mb-4">
+    <div class="card-body">
+
+        <form method="GET" class="row g-3 align-items-end">
+
+            <div class="col-md-4">
+                <label for="status" class="form-label">
+                    Filter Status
+                </label>
+
+                <select
+                    name="status"
+                    id="status"
+                    class="form-select"
+                >
+                    <option value="">Semua Status</option>
+
+                    <option
+                        value="dipinjam"
+                        {% if selected_status == 'dipinjam' %}selected{% endif %}
+                    >
+                        Dipinjam
+                    </option>
+
+                    <option
+                        value="kembali"
+                        {% if selected_status == 'kembali' %}selected{% endif %}
+                    >
+                        Kembali
+                    </option>
+                </select>
+            </div>
+
+            <div class="col-md-auto">
+                <button type="submit" class="btn btn-primary">
+                    Terapkan
+                </button>
+
+                <a
+                    href="{{ url_for('peminjaman.index') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Reset
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- Tabel Peminjaman -->
+<div class="card">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Daftar Transaksi</h5>
+
+            <span class="text-muted">
+                Total: {{ peminjaman|length }} transaksi
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+
+                <thead class="table-light">
+                    <tr>
+                        <th>No.</th>
+                        <th>ID Pinjam</th>
+                        <th>Nama Anggota</th>
+                        <th>Judul Buku</th>
+                        <th>Tanggal Pinjam</th>
+                        <th>Batas Pengembalian</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% if peminjaman %}
+
+                        {% for item in peminjaman %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+
+                                <td>{{ item.id_pinjam }}</td>
+
+                                <td>{{ item.nama_anggota }}</td>
+
+                                <td>{{ item.judul_buku }}</td>
+
+                                <td>
+                                    {{ item.tgl_pinjam.strftime('%d-%m-%Y') }}
+                                </td>
+
+                                <td>
+                                    {% if item.tgl_kembali %}
+                                        {{ item.tgl_pinjam.strftime('%d-%m-%Y') }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if item.status == 'kembali' %}
+
+                                        <span class="badge bg-success">
+                                            Kembali
+                                        </span>
+
+                                    {% elif item.hari_terlambat > 0 %}
+
+                                        <span class="badge bg-danger">
+                                            Terlambat {{ item.hari_terlambat }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Dipinjam
+                                        </span>
+
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="d-flex gap-1">
+
+                                        {% if item.status == 'dipinjam' %}
+                                            <form
+                                                action="{{ url_for('peminjaman.kembalikan', id_pinjam=item.id_pinjam) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin mengembalikan buku ini?')"
+                                            >
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-success"
+                                                >
+                                                    Kembalikan
+                                                </button>
+                                            </form>
+                                        {% endif %}
+
+                                        <form
+                                            action="{{ url_for('peminjaman.hapus', id_pinjam=item.id_pinjam) }}"
+                                            method="POST"
+                                            onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')"
+                                        >
+                                            <button
+                                                type="submit"
+                                                class="btn btn-sm btn-outline-danger"
+                                            >
+                                                <svg
+                                                    xmlns="http://www.w3.org/2000/svg"
+                                                    width="16"
+                                                    height="16"
+                                                    fill="currentColor"
+                                                    viewBox="0 0 16 16"
+                                                >
+                                                    <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                                    <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                                </svg>
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                Belum ada data peminjaman.
+                            </td>
+                        </tr>
+
+                    {% endif %}
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

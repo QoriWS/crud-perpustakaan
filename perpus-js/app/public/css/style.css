@@ -1,0 +1,168 @@
+/* =========================
+   Global
+========================= */
+
+:root {
+    --primary: #4b168d;
+    --primary-hover: #9f67e2;
+    --dark: #45227e;
+    --dark-secondary: #bca3db;
+    --background: #F7F6F9;
+    --text: #302B38;
+    --muted: #ccc4d6;
+    --border: #EAE7EF;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   Navbar
+========================= */
+
+.app-navbar {
+    background-color: var(--dark);
+    padding: 14px 0;
+}
+
+.navbar-brand {
+    letter-spacing: 0.2px;
+    font-size: 1.15rem;
+}
+
+.navbar-brand:hover {
+    color: #FFFFFF;
+}
+
+.app-navbar .nav-link {
+    color: #C9C2D2;
+    padding: 8px 14px;
+    border-radius: 6px;
+    transition: 0.2s ease;
+}
+
+.app-navbar .nav-link:hover {
+    color: #FFFFFF;
+    background-color: var(--dark-secondary);
+}
+
+.app-navbar .nav-link.active {
+    color: #FFFFFF;
+    background-color: var(--primary);
+}
+
+/* =========================
+   Main Content
+========================= */
+
+.app-main {
+    flex: 1;
+    min-height: 75vh;
+    padding-top: 28px !important;
+    padding-bottom: 36px !important;
+}
+
+/* =========================
+   Cards
+========================= */
+
+.card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(41, 35, 51, 0.04);
+}
+
+.card-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--border);
+}
+
+/* =========================
+   Buttons
+========================= */
+
+.btn-primary {
+    --bs-btn-bg: var(--primary);
+    --bs-btn-border-color: var(--primary);
+    --bs-btn-hover-bg: var(--primary-hover);
+    --bs-btn-hover-border-color: var(--primary-hover);
+    --bs-btn-active-bg: var(--primary-hover);
+    --bs-btn-active-border-color: var(--primary-hover);
+}
+
+/* =========================
+   Tables
+========================= */
+
+.table th {
+    white-space: nowrap;
+    font-weight: 600;
+    color: #5B5365;
+    background-color: #F8F7FA;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.table > :not(caption) > * > * {
+    padding: 12px 14px;
+}
+
+/* =========================
+   Forms
+========================= */
+
+.form-control,
+.form-select {
+    border-color: #DED9E5;
+    border-radius: 7px;
+    padding: 9px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.2rem rgba(128, 85, 184, 0.15);
+}
+
+/* Dropdown Filter */
+.form-select {
+    border: 1px solid #8055B8;
+    border-radius: 8px;
+    padding: 10px 36px 10px 12px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Ketika dropdown dipilih atau difokuskan */
+.form-select:focus {
+    border-color: #8055B8;
+    box-shadow: 0 0 0 0.2rem rgba(128, 85, 184, 0.15);
+}
+
+.form-select option {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    padding: 10px;
+    background-color: #ffffff;
+    color: #292333;
+}
+
+/* =========================
+   Footer
+========================= */
+
+.app-footer {
+    padding: 18px 0;
+    background-color: var(--dark);
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+}

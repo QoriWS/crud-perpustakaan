@@ -1,0 +1,159 @@
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+
+<main class="container app-main">
+    <%- include("../partials/flash") %>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Data Buku</h3>
+            <p class="text-muted mb-0">
+                Kelola koleksi buku perpustakaan.
+            </p>
+        </div>
+    </div>
+
+    <% if (successMessages.length > 0) { %>
+        <% successMessages.forEach((message) => { %>
+            <div class="alert alert-success alert-dismissible fade show">
+                <%= message %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% }) %>
+    <% } %>
+
+    <% if (dangerMessages.length > 0) { %>
+        <% dangerMessages.forEach((message) => { %>
+            <div class="alert alert-danger alert-dismissible fade show">
+                <%= message %>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        <% }) %>
+    <% } %>
+
+    <div class="card">
+        <div class="card-body">
+
+            <form method="GET" action="/buku" class="row g-2 mb-3">
+
+                <div class="col-md-5">
+                    <input
+                        type="text"
+                        name="q"
+                        class="form-control"
+                        placeholder="Cari judul atau pengarang..."
+                        autocomplete="off"
+                        value="<%= keyword %>"
+                    >
+                </div>
+
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i>
+                        Cari
+                    </button>
+
+                    <a href="/buku" class="btn btn-outline-secondary">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                </div>
+
+                <div class="col-auto ms-auto">
+                    <a href="/buku/tambah" class="btn btn-primary">
+                        + Tambah Buku
+                    </a>
+                </div>
+
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Buku</th>
+                            <th>Judul</th>
+                            <th>Pengarang</th>
+                            <th>Penerbit</th>
+                            <th>Tahun</th>
+                            <th>Stok</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (buku.length === 0) { %>
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    Data buku tidak ditemukan.
+                                </td>
+                            </tr>
+                        <% } else { %>
+
+                            <% buku.forEach((item, index) => { %>
+                                <tr>
+                                    <td><%= index + 1 %></td>
+                                    <td><%= item.id_buku %></td>
+                                    <td><%= item.judul %></td>
+                                    <td><%= item.pengarang %></td>
+                                    <td><%= item.penerbit ?? "-" %></td>
+                                    <td><%= item.tahun_terbit ?? "-" %></td>
+                                    <td><%= item.stok %></td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <a
+                                                href="/buku/edit/<%= encodeURIComponent(item.id_buku) %>"
+                                                class="btn btn-sm btn-warning"
+                                                title="Edit Buku"
+                                            >
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+
+                                            <form
+                                                action="/buku/hapus"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus buku ini?')"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="csrf_token"
+                                                    value="<%= csrfToken %>"
+                                                >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="id_buku"
+                                                    value="<%= item.id_buku %>"
+                                                >
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-danger"
+                                                    title="Hapus Buku"
+                                                >
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% }) %>
+
+                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+
+            <small class="text-muted">
+                Total buku ditemukan: <%= buku.length %>
+            </small>
+
+        </div>
+    </div>
+
+</main>
+
+<%- include("../partials/footer") %>

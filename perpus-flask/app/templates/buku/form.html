@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ "Tambah Buku" if mode == "tambah" else "Edit Buku" }}
+{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>{{ "Tambah Buku" if mode == "tambah" else "Edit Buku" }}</h2>
+    <p class="text-muted">Lengkapi informasi buku di bawah ini.</p>
+</div>
+
+<form method="POST">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">ID Buku</label>
+            <input
+                type="text"
+                name="id_buku"
+                class="form-control"
+                value="{{ data.get('id_buku', '') }}"
+                maxlength="4"
+                autocomplete="off"
+                pattern="B[0-9]{3}"
+                {% if mode == "edit" %}readonly{% else %}required{% endif %}
+            >
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Judul Buku</label>
+            <input
+                type="text"
+                name="judul"
+                class="form-control"
+                value="{{ data.get('judul', '') }}"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Pengarang</label>
+            <input
+                type="text"
+                name="pengarang"
+                class="form-control"
+                value="{{ data.get('pengarang', '') }}"
+                required
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Penerbit</label>
+            <input
+                type="text"
+                name="penerbit"
+                class="form-control"
+                value="{{ data.get('penerbit', '') }}"
+                required
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Tahun Terbit</label>
+            <input
+                type="number"
+                name="tahun_terbit"
+                class="form-control"
+                value="{{ data.get('tahun_terbit', '') }}"
+                min="1"
+                required
+                autocomplete="off"
+            >
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Stok</label>
+            <input
+                type="number"
+                name="stok"
+                class="form-control"
+                value="{{ data.get('stok', '') }}"
+                min="0"
+                required
+                autocomplete="off"
+            >
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">
+            Simpan
+        </button>
+
+        <a href="{{ url_for('buku.index') }}" class="btn btn-secondary">
+            Batal
+        </a>
+    </div>
+</form>
+{% endblock %}

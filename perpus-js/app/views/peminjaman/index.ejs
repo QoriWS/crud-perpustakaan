@@ -1,0 +1,210 @@
+
+<%- include("../partials/head") %>
+<%- include("../partials/navbar") %>
+
+<main class="container app-main">
+
+    <%- include("../partials/flash") %>
+
+    <!-- Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Data Peminjaman</h2>
+            <p class="text-muted mb-0">
+                Kelola transaksi peminjaman dan pengembalian buku.
+            </p>
+        </div>
+
+        <a href="/peminjaman/tambah" class="btn btn-primary">
+            + Tambah Peminjaman
+        </a>
+    </div>
+
+    <!-- Filter status -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <form method="GET" action="/peminjaman" class="row g-3 align-items-end">
+
+                <div class="col-md-4">
+                    <label for="status" class="form-label">
+                        Filter Status
+                    </label>
+
+                    <select name="status" id="status" class="form-select">
+                        <option value="" <%= status === "" ? "selected" : "" %>>
+                            Semua Status
+                        </option>
+
+                        <option value="dipinjam" <%= status === "dipinjam" ? "selected" : "" %>>
+                            Dipinjam
+                        </option>
+
+                        <option value="kembali" <%= status === "kembali" ? "selected" : "" %>>
+                            Kembali
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-auto">
+                    <button type="submit" class="btn btn-primary">
+                        Terapkan
+                    </button>
+
+                    <a href="/peminjaman" class="btn btn-outline-secondary">
+                        Reset
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Tabel peminjaman -->
+    <div class="card">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">Daftar Transaksi</h5>
+
+                <span class="text-muted">
+                    Total: <%= peminjaman.length %> transaksi
+                </span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>No.</th>
+                            <th>ID Pinjam</th>
+                            <th>Nama Anggota</th>
+                            <th>Judul Buku</th>
+                            <th>Tanggal Pinjam</th>
+                            <th>Batas Pengembalian</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <% if (peminjaman.length === 0) { %>
+
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    Belum ada data peminjaman.
+                                </td>
+                            </tr>
+
+                        <% } else { %>
+
+                            <% peminjaman.forEach((item, index) => { %>
+
+                                <tr>
+                                    <td><%= index + 1 %></td>
+
+                                    <td><%= item.id_pinjam %></td>
+
+                                    <td><%= item.nama_anggota %></td>
+
+                                    <td><%= item.judul_buku %></td>
+
+                                    <td><%= item.tanggal_pinjam %></td>
+
+                                    <td><%= item.batas_pengembalian %></td>
+
+                                    <td>
+                                        <% if (item.status === "kembali") { %>
+
+                                            <span class="badge bg-success">
+                                                Kembali
+                                            </span>
+
+                                        <% } else if (Number(item.hari_terlambat) > 0) { %>
+
+                                            <span class="badge bg-danger">
+                                                Terlambat <%= item.hari_terlambat %>
+                                            </span>
+
+                                        <% } else { %>
+
+                                            <span class="badge bg-warning text-dark">
+                                                Dipinjam
+                                            </span>
+
+                                        <% } %>
+                                    </td>
+
+                                    <td>
+                                        <div class="d-flex gap-1">
+
+                                            <% if (item.status === "dipinjam") { %>
+
+                                                <form
+                                                    action="/peminjaman/kembalikan"
+                                                    method="POST"
+                                                    onsubmit="return confirm('Yakin ingin mengembalikan buku ini?')"
+                                                >
+                                                    <input
+                                                        type="hidden"
+                                                        name="csrf_token"
+                                                        value="<%= csrfToken %>"
+                                                    >
+
+                                                    <input
+                                                        type="hidden"
+                                                        name="id_pinjam"
+                                                        value="<%= item.id_pinjam %>"
+                                                    >
+
+                                                    <button type="submit" class="btn btn-sm btn-success">
+                                                        Kembalikan
+                                                    </button>
+                                                </form>
+
+                                            <% } %>
+
+                                            <form
+                                                action="/peminjaman/hapus"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="csrf_token"
+                                                    value="<%= csrfToken %>"
+                                                >
+
+                                                <input
+                                                    type="hidden"
+                                                    name="id_pinjam"
+                                                    value="<%= item.id_pinjam %>"
+                                                >
+
+                                                <button
+                                                    type="submit"
+                                                    class="btn btn-sm btn-outline-danger"
+                                                    aria-label="Hapus transaksi"
+                                                >
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </form>
+
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            <% }) %>
+
+                        <% } %>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<%- include("../partials/footer") %>

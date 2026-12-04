@@ -1,0 +1,174 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Judul Dashboard -->
+<div class="mb-4">
+    <h3 class="fw-bold mb-1">Dashboard</h3>
+    <p class="text-muted mb-0">
+        Ringkasan informasi dan aktivitas perpustakaan.
+    </p>
+</div>
+
+<!-- Statistik -->
+<div class="row g-3 mb-4">
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Total Buku</p>
+                <h3 class="fw-bold mb-1">
+                    {{ "{:,.0f}".format(statistik_buku.total_buku).replace(",", ".") }}
+                </h3>
+                <small class="text-muted">Buku terdaftar</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Stok Tersedia</p>
+                <h3 class="fw-bold mb-1">
+                    {{ "{:,.0f}".format(statistik_buku.total_stok).replace(",", ".") }}
+                </h3>
+                <small class="text-muted">Total eksemplar tersedia</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Sedang Dipinjam</p>
+                <h3 class="fw-bold mb-1">
+                    {{ "{:,.0f}".format(statistik_pinjam.sedang_dipinjam).replace(",", ".") }}
+                </h3>
+                <small class="text-muted">Transaksi aktif</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-6 col-xl-3">
+        <div class="card h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Terlambat</p>
+                <h3 class="fw-bold mb-1 text-danger">
+                    {{ "{:,.0f}".format(statistik_pinjam.terlambat).replace(",", ".") }}
+                </h3>
+                <small class="text-muted">Melewati batas 7 hari</small>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Akses Cepat -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold">Data Buku</h5>
+                <p class="card-text text-muted">
+                    Tambahkan atau kelola koleksi buku perpustakaan.
+                </p>
+
+                <a href="{{ url_for('buku.index') }}"
+                   class="btn btn-primary">
+                    Kelola Buku
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title fw-semibold">Peminjaman</h5>
+                <p class="card-text text-muted">
+                    Kelola transaksi peminjaman dan pengembalian buku.
+                </p>
+
+                <a href="{{ url_for('peminjaman.index') }}"
+                   class="btn btn-primary">
+                    Kelola Peminjaman
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Transaksi Terbaru -->
+<div class="card mb-4">
+    <div class="card-body">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="card-title fw-semibold mb-1">
+                    Transaksi Terbaru
+                </h5>
+                <small class="text-muted">
+                    Lima transaksi peminjaman terakhir.
+                </small>
+            </div>
+
+            <a href="{{ url_for('peminjaman.index') }}"
+               class="btn btn-sm btn-outline-primary">
+                Lihat Semua
+            </a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Anggota</th>
+                        <th>Judul Buku</th>
+                        <th>Tanggal Pinjam</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% if transaksi_terbaru %}
+                        {% for item in transaksi_terbaru %}
+                            <tr>
+                                <td>{{ item.nama_anggota }}</td>
+                                <td>{{ item.judul_buku }}</td>
+                                <td>{{ item.tgl_pinjam.strftime('%d-%m-%Y') }}</td>
+                                <td>
+                                    {% if item.status == 'kembali' %}
+                                        <span class="badge text-bg-success">
+                                            Kembali
+                                        </span>
+                                    {% elif item.terlambat %}
+                                        <span class="badge text-bg-danger">
+                                            Terlambat
+                                        </span>
+                                    {% else %}
+                                        <span class="badge text-bg-warning">
+                                            Dipinjam
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4"
+                                class="text-center text-muted py-4">
+                                Belum ada transaksi peminjaman.
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

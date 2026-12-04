@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tambah Peminjaman{% endblock %}
+
+{% block content %}
+
+<!-- Judul Halaman -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">Tambah Peminjaman</h2>
+        <p class="text-muted mb-0">
+            Catat transaksi peminjaman buku baru.
+        </p>
+    </div>
+</div>
+
+<!-- Pesan Error -->
+{% if errors %}
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+
+<!-- Form Peminjaman -->
+<div class="card">
+    <div class="card-body">
+
+        <form method="POST">
+
+            <!-- Pilih Anggota -->
+            <div class="mb-3">
+                <label for="id_anggota" class="form-label">
+                    Anggota
+                </label>
+
+                <select
+                    name="id_anggota"
+                    id="id_anggota"
+                    class="form-select"
+                    required
+                >
+                    <option value="">-- Pilih Anggota --</option>
+
+                    {% for item in anggota %}
+                        <option
+                            value="{{ item.id_anggota }}"
+                            {% if form_data.id_anggota == item.id_anggota %}selected{% endif %}
+                        >
+                            {{ item.nama }} ({{ item.id_anggota }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Pilih Buku -->
+            <div class="mb-3">
+                <label for="id_buku" class="form-label">
+                    Buku
+                </label>
+
+                <select
+                    name="id_buku"
+                    id="id_buku"
+                    class="form-select"
+                    required
+                >
+                    <option value="">-- Pilih Buku --</option>
+
+                    {% for item in buku %}
+                        <option
+                            value="{{ item.id_buku }}"
+                            {% if form_data.id_buku == item.id_buku %}selected{% endif %}
+                        >
+                            {{ item.judul }} - Stok: {{ item.stok }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                {% if not buku %}
+                    <div class="form-text text-danger">
+                        Tidak ada buku yang tersedia untuk dipinjam.
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Informasi -->
+            <div class="alert alert-info">
+                <strong>Informasi:</strong>
+                Masa peminjaman adalah 7 hari sejak tanggal peminjaman.
+                Stok buku akan otomatis berkurang setelah transaksi berhasil.
+            </div>
+
+            <!-- Tombol -->
+            <div class="d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    {% if not buku %}disabled{% endif %}
+                >
+                    Simpan Peminjaman
+                </button>
+
+                <a
+                    href="{{ url_for('peminjaman.index') }}"
+                    class="btn btn-outline-secondary"
+                >
+                    Batal
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}
